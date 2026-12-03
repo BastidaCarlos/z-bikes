@@ -10,6 +10,24 @@ const resultadoSchema = new mongoose.Schema(
             type: String,
             trim: true
         },
+        club: {
+            type: String,
+            trim: true
+        },
+        gender: {
+            type: String,
+            enum: ['Varonil', 'Femenil'],
+            trim: true
+        },
+        category: {
+            type: String,
+            enum: ['Niños', 'Juvenil', 'Master'],
+            trim: true
+        },
+        status: {
+            type: String, 
+            enum: ['Terminado', 'DNF', 'DSQ', 'Sin registro', 'Sin lugar']
+        },
         route: {
             type: String,
             enum: ['25 KM', '40 KM', '25km', '40km'],
@@ -20,17 +38,29 @@ const resultadoSchema = new mongoose.Schema(
         },
         time: {
             type: String,
-            required: [true, 'The time string is require'],
+            required: [function () { return this.status === 'Terminado'; }, 'mensaje'],
             trim: true
         },
         position: {
             type: Number,
-            required: [true, 'The race position is required']
+            required: [function () { return this.status === 'Terminado'; }, 'mensaje'],
         },
         edition: {
             type: Number,
             default: new Date().getFullYear()
-        }
+        },
+        note: {
+            type: String
+        },
+        tie: {
+            type: Boolean
+        },
+        overallPosition: {
+            type: String
+        },
+        statusRank: {
+            type: String
+        },
     }, { timestamps: true }
 )
 
