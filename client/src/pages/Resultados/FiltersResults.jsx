@@ -102,10 +102,11 @@ function FiltersResults({ filtros = {}, onChange }) {
                 </Badge>
             </Flex>
             <Tabs.Root
+                defaultValue="25 KM"
                 onValueChange={(details) => {
                     onChange({
                         ...filtros,
-                        route: selectedRoute,
+                        route: details.value,
                         page: 1
                     })
                 }}
@@ -123,6 +124,7 @@ function FiltersResults({ filtros = {}, onChange }) {
             </Tabs.Root>
             <SimpleGrid
                 columns={2}
+                gap={2}
             >
                 <NativeSelect.Root>
                     <NativeSelect.Field 
@@ -140,6 +142,9 @@ function FiltersResults({ filtros = {}, onChange }) {
                         value={filtros.category ?? ""}
                         onChange={(e) => onChange({...filtros, category: e.target.value, page: 1})}
                     >
+                        <option value="Niños">Niños</option>
+                        <option value="Juvenil">Juvenil</option>
+                        <option value="Master">Master</option>
                     </NativeSelect.Field>
                 </NativeSelect.Root>
             </SimpleGrid>
