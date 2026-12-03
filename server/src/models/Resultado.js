@@ -26,6 +26,7 @@ const resultadoSchema = new mongoose.Schema(
         },
         status: {
             type: String, 
+            required: true,
             enum: ['Terminado', 'DNF', 'DSQ', 'Sin registro', 'Sin lugar']
         },
         route: {
@@ -56,10 +57,10 @@ const resultadoSchema = new mongoose.Schema(
             type: Boolean
         },
         overallPosition: {
-            type: String
+            type: Number
         },
         statusRank: {
-            type: String
+            type: Number
         },
     }, { timestamps: true }
 )

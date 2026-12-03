@@ -8,6 +8,8 @@ import {
     Heading,
     Input, 
     InputGroup,
+    NativeSelect,
+    SimpleGrid,
     Tabs,
 } from "@chakra-ui/react";
 
@@ -100,10 +102,7 @@ function FiltersResults({ filtros = {}, onChange }) {
                 </Badge>
             </Flex>
             <Tabs.Root
-                defaultValue="todas"
-                value={filtros.route || 'todas'}
                 onValueChange={(details) => {
-                    const selectedRoute = details.value === "todas" ? '' : details.value
                     onChange({
                         ...filtros,
                         route: selectedRoute,
@@ -114,9 +113,6 @@ function FiltersResults({ filtros = {}, onChange }) {
                 variant="enclosed"
             >
                 <Tabs.List gap={2}>
-                    <Tabs.Trigger value="todas" bg="teal" color="white" _selected={{ bg: "bosque"}} borderRadius="full">
-                        Todas las rutas
-                    </Tabs.Trigger>
                     <Tabs.Trigger value="25 KM" bg="teal" color="white" _selected={{ bg: "bosque"}} borderRadius="full">
                         25 KM
                     </Tabs.Trigger>
@@ -125,6 +121,28 @@ function FiltersResults({ filtros = {}, onChange }) {
                     </Tabs.Trigger>
                 </Tabs.List>
             </Tabs.Root>
+            <SimpleGrid
+                columns={2}
+            >
+                <NativeSelect.Root>
+                    <NativeSelect.Field 
+                        placeholder="Género"
+                        value={filtros.gender ?? ""}
+                        onChange={(e) => onChange({...filtros, gender: e.target.value, page: 1})}
+                    >
+                        <option value="Varonil">Varonil</option>
+                        <option value="Femenil">Femenil</option>
+                    </NativeSelect.Field>
+                </NativeSelect.Root>
+                <NativeSelect.Root>
+                    <NativeSelect.Field
+                        placeholder="Categoría"
+                        value={filtros.category ?? ""}
+                        onChange={(e) => onChange({...filtros, category: e.target.value, page: 1})}
+                    >
+                    </NativeSelect.Field>
+                </NativeSelect.Root>
+            </SimpleGrid>
         </Box>
     )
 }

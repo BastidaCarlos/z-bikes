@@ -38,10 +38,9 @@ export const cargarResultados = async (req, res, next) => {
         const rutaTemporal = req.file.path
 
         const listaResultados = await procesarCSVResultados(rutaTemporal);
-        await Resultado.deleteMany({ edition: 2026 });
-
         calcularPosiciones(listaResultados);
-
+        await Promise.all(listaResultados.map((r) => new Resultado(r).validate()));
+        await Resultado.deleteMany({ edition: 2026 });
         const resultado = await Resultado.insertMany(listaResultados);
 
         res.status(201).json({
@@ -93,8 +92,8 @@ export const obtenerResultados = async (req, res, next) => {
     try {
         const hasCategory = Boolean(filtro.category && filtro.category !== 'all');
         const sortCriteria = hasCategory
-            ? { route: 1, gender: 1, category: 1, statusRank: 1, position: 1, time: 1 }
-            : { route: 1, statusRank: 1, overallPosition: 1, time: 1 }
+            ? { route: 1, gender: 1, category: 1, statusRank: 1, position: 1, time: 1, number: 1 }
+            : { route: 1, statusRank: 1, overallPosition: 1, time: 1, number: 1 }
         const matchResults = await Resultado.countDocuments(filtro)
         const results = await Resultado.find(filtro)
             .sort(sortCriteria)

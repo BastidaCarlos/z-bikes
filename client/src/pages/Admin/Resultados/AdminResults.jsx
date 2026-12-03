@@ -27,6 +27,8 @@ function AdminResults() {
     const [ totalPages, setTotalPages ] = useState(0);
     const [ filtros, setFiltros ] = useState({
         route: '',
+        gender: '',
+        category: '',
         q: '',
         page: 1,
         limit: 20 
@@ -91,7 +93,7 @@ function AdminResults() {
         initialData();
     }, [filtros])
 
-    const activeFilters = filtros.q !== '' || filtros.route !== ""
+    const activeFilters = filtros.q !== '' || filtros.gender !== "" || filtros.category !== '';
 
     return (
         <Box w="100%">
@@ -199,6 +201,7 @@ function AdminResults() {
                                 <TableResults 
                                     results={resultados}
                                     isLoading={isLoading}
+                                    usarPosCategoria={Boolean(filtros.category)}
                                 />
                             </>
                         ) : (

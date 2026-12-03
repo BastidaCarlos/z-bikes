@@ -15,12 +15,11 @@ function procesarCSVResultados(rutaArchivo) {
             .pipe(csv({
                 mapHeaders: ({ header }) => header.trim().replace(/^\uFEFF/, ''),
                 mapValues: ({ header, value }) => {
-                    const camposNumericos = ['number', 'age', 'position', 'edition'];
-                    if (camposNumericos.includes(header)) {
-                        return parseInt(value, 10);
-                    }
+                    const limpio = value.trim();
+                    if (limpio === '') return undefined;
 
-                    return value;
+                    const camposNumericos = ['number', 'age', 'position', 'edition'];
+                    return camposNumericos.includes(header) ? parseInt(limpio, 10) : limpio;
                 }
             }))
             .on('data', (data) => resultados.push(data))

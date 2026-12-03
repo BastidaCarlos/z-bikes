@@ -23,6 +23,8 @@ function Resultados() {
     const [ totalPages, setTotalPages ] = useState(0)
     const [ filtros, setFiltros ] = useState({
         route: '',
+        gender: '',
+        category: '',
         q: '',
         page: 1,
         limit: 20 
@@ -48,7 +50,7 @@ function Resultados() {
         cargarResultados(filtros)
     }, [filtros])
 
-    const activeFilters = filtros.q !== '' || filtros.route !== ""
+    const activeFilters = filtros.q !== '' || filtros.category !== '' || filtros.gender !== ''; 
 
     return (
         <Box w="100%">
@@ -96,6 +98,7 @@ function Resultados() {
                                 <TableResults 
                                     results={resultados}
                                     isLoading={isLoading}
+                                    usarPosCategoria={Boolean(filtros.category)}
                                 />
                             </>
                         ) : (
