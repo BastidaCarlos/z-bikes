@@ -54,9 +54,8 @@ function HeroResults() {
                     lineHeight="relaxed"
                     maxW="750px"
                 >
-                    Después del Reto Z 2026, publicaremos en esta sección los tiempos y las clasificaciones de los recorridos de 25 y 40 km, una vez validados por el equipo de cronometraje.
-                    Resultados pendientes de publicación
-                    Después del evento, podrás consultar aquí tu tiempo y clasificación, una vez validados por el equipo de cronometraje.
+                    Consulta los tiempos oficiales proporcionados por SICOTI. 
+                    Tiempos oficiales del Reto Z 2026
                 </Text>
             </VStack>
         </Box>

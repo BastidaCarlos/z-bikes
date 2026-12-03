@@ -17,8 +17,13 @@ import Sponsor7 from "../../assets/Sponsors/Sponsor7.webp"
 import Sponsor8 from "../../assets/Sponsors/Sponsor8.webp"
 import Sponsor9 from "../../assets/Sponsors/Sponsor9.webp"
 import Sponsor10 from "../../assets/Sponsors/Sponsor10.webp"
+import Sponsor11 from "../../assets/Sponsors/Sponsor11.webp"
 
 const sponsorsList = [
+    {
+        name: 'Materiales Altamirano',
+        logo: Sponsor11,
+    },
     {
         name: 'Consultoría Jurídica Profesional',
         logo: Sponsor1,
